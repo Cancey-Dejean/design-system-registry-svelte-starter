@@ -16,6 +16,16 @@ Use this page to publish notable registry updates, new items, breaking changes, 
 
 ---
 
+## December 8, 2026
+
+### v0.12.0
+
+- **Docs:** Item previews open fullscreen from a new button beside the Preview and Code tabs, with Desktop, Laptop, Tablet, and Phone widths to test responsive layouts.
+
+- **Docs:** The Preview/Code and CLI/Manual tabs on item pages use the default `Tabs` style instead of the line variant.
+
+---
+
 ## October 24, 2026
 
 ### v0.11.1
