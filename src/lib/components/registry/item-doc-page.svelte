@@ -5,6 +5,7 @@
   import AppWindowIcon from "@lucide/svelte/icons/app-window";
   import CodeIcon from "@lucide/svelte/icons/code";
   import ComponentPreview from "./component-preview.svelte";
+  import PreviewFullscreen from "./preview-fullscreen.svelte";
   import InstallCommand from "./install-command.svelte";
   import CodeBlock from "./code-block.svelte";
   import PageToc from "./page-toc.svelte";
@@ -80,16 +81,19 @@
 
   <section class="flex flex-col gap-3">
     <Tabs.Root value="preview">
-      <Tabs.List variant="line">
-        <Tabs.Trigger value="preview">
-          <AppWindowIcon data-icon="inline-start" class="size-4" />
-          Preview
-        </Tabs.Trigger>
-        <Tabs.Trigger value="code">
-          <CodeIcon data-icon="inline-start" class="size-4" />
-          Code
-        </Tabs.Trigger>
-      </Tabs.List>
+      <div class="flex items-center justify-between gap-2">
+        <Tabs.List>
+          <Tabs.Trigger value="preview">
+            <AppWindowIcon data-icon="inline-start" class="size-4" />
+            Preview
+          </Tabs.Trigger>
+          <Tabs.Trigger value="code">
+            <CodeIcon data-icon="inline-start" class="size-4" />
+            Code
+          </Tabs.Trigger>
+        </Tabs.List>
+        <PreviewFullscreen {section} {name} title={metadata.title} />
+      </div>
       <Tabs.Content value="preview">
         <ComponentPreview>
           {#await previewPromise}
@@ -114,7 +118,7 @@
       Installation
     </h2>
     <Tabs.Root value="cli">
-      <Tabs.List variant="line">
+      <Tabs.List>
         <Tabs.Trigger value="cli">
           <TerminalIcon data-icon="inline-start" class="size-4" />
           CLI
